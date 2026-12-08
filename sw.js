@@ -1,7 +1,7 @@
 /* Offline-Unterstützung für English Quest.
    WICHTIG: Der Lernstand liegt im eigenen Speicher "emilian-englisch-state" (plus localStorage und IndexedDB)
    und wird hier NIE gelöscht. Beim Aufräumen werden nur alte App-Caches "english-quest-…" entfernt. */
-const APP = 'english-quest-v2';
+const APP = 'english-quest-v3';
 const FILES = ['./', './index.html', './app.js', './data-units.js', './data-grammar.js', './data-more.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(APP).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

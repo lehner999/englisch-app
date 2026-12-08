@@ -1,6 +1,6 @@
 /* English Quest 4 – Lern-App Englisch 4. Klasse AHS */
 'use strict';
-const VERSION='1.1';
+const VERSION='1.2';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -8,7 +8,7 @@ const uniq=a=>[...new Set(a)];
 
 /* ================= Daten aufbereiten ================= */
 const W=[];
-UNITS.forEach(u=>{u.words=u.v.trim().split('\n').map((l,i)=>{const p=l.split(' | ');const w={k:`v${u.id}.${i}`,u:u.id,en:p[0].trim(),de:(p[1]||'').trim()};W.push(w);return w});
+UNITS.forEach(u=>{u.words=u.v.trim().split('\n').map((l,i)=>{const p=l.split(' | ');const w={k:`b${u.id}.${i}`,u:u.id,en:p[0].trim(),de:(p[1]||'').trim()};W.push(w);return w});
   const h=Math.ceil(u.words.length/2);u.halves=[u.words.slice(0,h),u.words.slice(h)]});
 const WK=Object.fromEntries(W.map(w=>[w.k,w]));
 const V=VERBS.trim().split('\n').map((l,i)=>{const p=l.split(' | ').map(s=>s.trim());return{k:'iv'+i,b:p[0],p:p[1],pp:p[2],de:p[3],i}});
@@ -37,9 +37,10 @@ function checkTyped(inp,answers){if(inp.includes('/')){const ps=inp.split('/').m
 
 /* ================= Speicher ================= */
 const KEY='emilian-englisch-v1',CN='emilian-englisch-state',CU='./emilian-englisch-state.json',IDB='emilian-englisch';
-const DEF={v:1,name:'Emilian',xp:0,c:{},st:{},days:{},badges:{},hi:{},gp:0,accent:'GB',voice:'auto',rate:.9,auto:true,snd:true,goal:100,unlock:false,exams:[],gs:{},t:0,bk:0};
+const DEF={v:2,name:'Emilian',xp:0,c:{},st:{},days:{},badges:{},hi:{},gp:0,accent:'GB',voice:'auto',rate:.9,auto:true,snd:true,goal:100,unlock:false,exams:[],gs:{},t:0,bk:0};
 let S=JSON.parse(JSON.stringify(DEF));
-function adopt(o){if(!o||typeof o!=='object'||typeof o.xp!=='number'||typeof o.c!=='object')return false;S=Object.assign(JSON.parse(JSON.stringify(DEF)),o);return true}
+function adopt(o){if(!o||typeof o!=='object'||typeof o.xp!=='number'||typeof o.c!=='object')return false;S=Object.assign(JSON.parse(JSON.stringify(DEF)),o);migrate();return true}
+function migrate(){if((S.v||1)<2){S.st={};for(const k of Object.keys(S.c))if(/^v\d/.test(k))delete S.c[k];S.v=2}}
 try{adopt(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){}
 function idbOpen(){return new Promise((res,rej)=>{const r=indexedDB.open(IDB,1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 async function idbPut(j){try{const d=await idbOpen();d.transaction('s','readwrite').objectStore('s').put(j,'state')}catch(e){}}
@@ -409,7 +410,7 @@ const BADGES=[
 {id:'first',i:'🌱',n:'Erste Station',d:'Die erste Station im Lernpfad geschafft.',f:()=>Object.values(S.st).some(x=>x>0)},
 {id:'unit1',i:'🗺️',n:'Unit komplett',d:'Alle 7 Stationen einer Unit geschafft.',f:()=>unitsDone()>=1},
 {id:'unit5',i:'🧭',n:'Weltenbummler',d:'5 Units komplett geschafft.',f:()=>unitsDone()>=5},
-{id:'unit13',i:'👑',n:'English Legend',d:'Alle 13 Units komplett geschafft.',f:()=>unitsDone()>=13},
+{id:'unit13',i:'👑',n:'English Legend',d:'Alle 14 Units komplett geschafft.',f:()=>unitsDone()>=UNITS.length},
 {id:'perfect',i:'💯',n:'Perfekter Check',d:'3 Sterne in einem Unit-Check.',f:()=>STN&&UNITS.some(u=>stars(u.id,'check')===3)},
 {id:'s3',i:'🔥',n:'3 Tage am Stück',d:'3 Tage hintereinander gelernt.',f:()=>streak()>=3},
 {id:'s7',i:'⚡',n:'Wochen-Held',d:'7 Tage hintereinander gelernt.',f:()=>streak()>=7},
@@ -457,7 +458,7 @@ function showTrain(sub){const T=$('#v-train .tiles'),B=$('#trainSub');if(!sub||s
   if(sub==='vocab'){h+=`<h2>Vokabeln 📖</h2><button class="btn go wide" type="button" data-act="vmix">Gemischt aus allen Units üben</button>`+UNITS.map(u=>`<div class="card" style="border-left:8px solid ${u.c}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><div><b>${u.e} Unit ${u.id}: ${esc(u.t)}</b><div class="hint">${countM(u.words)} / ${u.words.length} sicher · ${u.words.filter(w=>seen(w.k)).length} gesehen</div></div></div><div style="display:flex;gap:8px;margin-top:8px"><button class="btn small" type="button" data-act="vu" data-u="${u.id}">Üben</button><button class="btn small" type="button" data-act="vl" data-u="${u.id}">Wortliste</button></div></div>`).join('')}
   if(sub==='verbs'){h+=`<h2>Irregular Verbs ⚡</h2><p class="hint">${countM(V)} von ${V.length} Verben sicher gelernt. ✅ = sicher</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn go" type="button" data-act="vtrain">10 Verben trainieren</button><button class="btn" type="button" data-act="vblitz">⚡ Verb-Blitz</button></div>
     <div class="card"><table class="tbl"><tr><th>Grundform</th><th>Past</th><th>Participle</th><th></th></tr>${V.map(v=>`<tr><td><b>${esc(v.b)}</b> ${mastered(v.k)?'✅':''}<br><span class="hint">${esc(v.de)}</span></td><td>${esc(v.p)}</td><td>${esc(v.pp)}</td><td>${spkBtn(`${v.b}, ${v.p}, ${v.pp}`,1)}</td></tr>`).join('')}</table></div>`}
-  if(sub==='grammar'){h+=`<h2>Grammatik 🧩</h2>`+Object.keys(GRAMMAR).map(t=>{const g=GRAMMAR[t],gs=S.gs[t];const us=UNITS.filter(u=>u.g.includes(t)).map(u=>u.id);return `<div class="card"><b>${esc(g.t)}</b><div class="hint">${esc(g.de)} · Unit ${us.join(', ')}${gs?` · ${Math.round(100*gs[0]/gs[1])} % richtig`:''}</div><div style="display:flex;gap:8px;margin-top:8px"><button class="btn small" type="button" data-act="gex" data-t="${t}">Erklärung</button><button class="btn small go" type="button" data-act="gq" data-t="${t}">Üben</button></div><div class="expl" id="ex-${t}" hidden style="margin-top:10px">${g.ex}</div></div>`}).join('')}
+  if(sub==='grammar'){h+=`<h2>Grammatik 🧩</h2>`+Object.keys(GRAMMAR).map(t=>{const g=GRAMMAR[t],gs=S.gs[t];const us=UNITS.filter(u=>u.g.includes(t)).map(u=>u.id);return `<div class="card"><b>${esc(g.t)}</b><div class="hint">${esc(g.de)} · ${us.length?'Unit '+us.join(', '):'Wiederholung aus Klasse 1–3'}${gs?` · ${Math.round(100*gs[0]/gs[1])} % richtig`:''}</div><div style="display:flex;gap:8px;margin-top:8px"><button class="btn small" type="button" data-act="gex" data-t="${t}">Erklärung</button><button class="btn small go" type="button" data-act="gq" data-t="${t}">Üben</button></div><div class="expl" id="ex-${t}" hidden style="margin-top:10px">${g.ex}</div></div>`}).join('')}
   if(sub==='reading'){h+=`<h2>Lesen & Hören 🎧</h2><p class="hint">Bei „Hören“ wird die Geschichte vorgelesen, ohne dass du den Text siehst. Das ist gutes Training für Listening-Tests.</p>`+UNITS.map(u=>`<div class="card"><b>${u.e} ${esc(READS[u.id].t)}</b><div class="hint">Unit ${u.id}</div><div style="display:flex;gap:8px;margin-top:8px"><button class="btn small" type="button" data-act="rr" data-u="${u.id}">📖 Lesen</button><button class="btn small go" type="button" data-act="rl" data-u="${u.id}">🎧 Hören</button></div></div>`).join('')}
   if(sub==='mistakes'){const d=dueKeys().length;const wr=Object.keys(S.c).filter(k=>validKey(k)&&!RK[k]&&S.c[k][3]>0).sort((a,b)=>S.c[b][3]-S.c[a][3]).slice(0,12);
     h+=`<h2>Fehlertrainer 🩹</h2><p>Hier kommen Wörter, Verben und Grammatik, die heute fällig sind oder bei denen du Fehler gemacht hast. Je öfter du etwas richtig hast, desto seltener kommt es wieder (Wiederholung mit Abständen).</p><button class="btn go wide" type="button" data-act="mist">${d} fällige + Problemfälle üben</button>
@@ -561,7 +562,7 @@ let tab='path';
 function setTab(t){tab=t;$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));$$('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));scrollTo(0,0);refreshAll()}
 $('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.tab)});
 function refreshAll(){renderHeader();if(tab==='path')renderPath();if(tab==='train'){if(!$('#trainSub').innerHTML)showTrain();else $('#mistCount').textContent=dueKeys().length+' fällig'}if(tab==='games')renderGames();if(tab==='me')renderMe()}
-$('#ver').textContent=VERSION;$('#verbCount').textContent=V.length+' Verben';
+$('#ver').textContent=VERSION;$('#wCount').textContent=W.length+' Wörter';$('#verbCount').textContent=V.length+' Verben';
 renderHeader();renderPath();showTrain();renderGames();
 document.addEventListener('click',()=>askPersist(),{once:true});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});

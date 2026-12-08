@@ -1,6 +1,161 @@
 /* Grammatik der 4. Klasse AHS. Übungszeilen:
    "Satz mit ___ | richtig | falsch | falsch # Tipp"   oder   "o:Satz in richtiger Reihenfolge."  */
 const GRAMMAR={
+
+adverbs:{t:'Adverbs of manner',de:'Adverbien der Art und Weise: Wie macht jemand etwas?',ex:`
+<p>Adjektive beschreiben ein <b>Nomen</b> (Wie ist etwas?): <i>She is a <b>careful</b> driver.</i></p>
+<p>Adverbien der Art und Weise beschreiben ein <b>Verb</b> (Wie macht jemand etwas?): <i>She drives <b>carefully</b>.</i></p>
+<p>Bildung: Adjektiv + <b>-ly</b>: <i>quick → quickly, slow → slowly, quiet → quietly</i>.</p>
+<p>Besonderheiten: <i>-y → -ily</i> (<i>happy → happily, easy → easily</i>), <i>-le → -ly</i> (<i>terrible → terribly, gentle → gently</i>), <i>-ic → -ically</i> (<i>fantastic → fantastically</i>).</p>
+<p>Unregelmäßig: <b>good → well</b>, <b>fast → fast</b>, <b>hard → hard</b>, <b>late → late</b>, <b>early → early</b>.</p>
+<p>Nach <i>be, look, feel, sound, taste, smell</i> steht das <b>Adjektiv</b>: <i>You look <b>happy</b>. The soup tastes <b>good</b>.</i></p>`,q:`
+She speaks English very ___. | well | good | goodly # good → well
+Please drive ___. The road is icy. | carefully | careful | carefuly # Wie fährt man? → Adverb
+He ran ___ to catch the bus. | fast | fastly | faster than # fast bleibt fast
+The children played ___ in the garden. | happily | happy | happyly # -y → -ily
+You look ___ today! Did something nice happen? | happy | happily | happyly # nach look → Adjektiv
+She sang ___ and everybody was quiet. | beautifully | beautiful | beautifuly # Wie sang sie? → Adverb
+They worked ___ to finish the project. | hard | hardly | hardy # hard bleibt hard (hardly = kaum)
+Stir the soup ___. | gently | gentle | gentlely # -le → -ly
+This pizza tastes ___. | delicious | deliciously | delicious-ly # nach taste → Adjektiv
+He answered the question ___. | correctly | correct | correctely # Wie antwortete er? → Adverb
+The match was ___ exciting. | really | real | realy # really verstärkt ein Adjektiv
+o:She opened the door very quietly.
+o:The team played really well yesterday.
+`},
+presfuture:{t:'Present simple for future',de:'Present simple für die Zukunft: Fahrpläne und Programme',ex:`
+<p>Für <b>Fahrpläne, Stundenpläne und feste Programme</b> (Flüge, Züge, Kino, Schule, Veranstaltungen) verwendet man das <b>present simple</b>, auch wenn es um die Zukunft geht.</p>
+<p><i>Our flight to Sydney <b>leaves</b> at 10.15 tomorrow. The film <b>starts</b> at 8 pm. School <b>finishes</b> on 30 June.</i></p>
+<p>Fragen: <i>What time <b>does</b> the bus <b>arrive</b>?</i></p>
+<p>Zum Vergleich: Persönliche <b>Verabredungen und Pläne</b> stehen meist im <b>present progressive</b>: <i>I<b>'m meeting</b> Tom tomorrow.</i></p>`,q:`
+The train to Melbourne ___ at 7.30 tomorrow morning. | leaves | is leave | leaving # Fahrplan → present simple
+What time ___ the concert start tonight? | does | is | do # Frage mit does
+The museum ___ at 9 am on Saturdays. | opens | is opening to | open # the museum → opens
+Our plane ___ in Perth at 6 pm. | lands | land | is land # Flugplan
+The summer holidays ___ next Friday. | start | starts | are start # the holidays (plural) → start
+The tour ___ at 10 and finishes at 4. | begins | begin | is begin # Programm
+When ___ the last bus leave? | does | do | is # Frage mit does
+I ___ my cousin tomorrow, we've arranged it. | 'm meeting | meet | meets # persönliche Verabredung → progressive
+The film ___ at 8.15, so let's hurry. | starts | will starting | start # Kinoprogramm
+The shop ___ until 7 pm tomorrow. | doesn't close | don't close | isn't close # Verneinung mit doesn't
+o:The boat to the island leaves at nine o'clock.
+o:What time does the match start on Sunday?
+`},
+wantsb:{t:'want someone to do something',de:'Wünsche an andere: want / would like + Person + to',ex:`
+<p>Wenn man möchte, dass <b>jemand anderer</b> etwas tut, sagt man im Englischen <b>nicht</b> „want that …“.</p>
+<p>Bildung: <b>want / would like + Person + to + Grundform</b></p>
+<p><i>My parents <b>want me to tidy</b> my room.</i> (Meine Eltern wollen, dass ich mein Zimmer aufräume.)</p>
+<p><i>I<b>'d like you to come</b> to my party.</i> (Ich möchte, dass du zu meiner Party kommst.)</p>
+<p>Bei Personen das <b>Objektpronomen</b> verwenden: <i>me, you, him, her, it, us, them</i>.</p>
+<p>Verneinung: <i>She <b>doesn't want us to go</b>.</i> – Ebenso mit <i>ask, tell</i>: <i>He <b>asked me to help</b>.</i></p>`,q:`
+My mum wants ___ my room. | me to tidy | that I tidy | me tidy # want + Person + to
+I'd like ___ to my birthday party. | you to come | that you come | you come # would like + Person + to
+The guide wants ___ near the crocodiles. | us not to swim | that we don't swim | us to not swimming # Verneinung: not to
+Do you want ___ you with your bag? | me to help | that I help | I to help # Objektpronomen me
+The teacher wants ___ more. | them to read | they to read | that they read # Objektpronomen them
+Dad doesn't want ___ late. | her to be | she to be | that she is # Objektpronomen her
+Would you like ___ the photos? | me to send | I to send | me send # would like + me + to
+The coach wants ___ harder. | the team to train | the team train | that the team trains # Person + to + Grundform
+She wanted ___ the truth. | him to tell her | that he tells her | he to tell her # him + to
+They asked ___ for the bus. | us to wait | that we wait | we to wait # ask + Person + to
+o:My parents want me to call them every day.
+o:I would like you to show me the beach.
+`},
+possibility:{t:'might / may / could (possibility)',de:'Möglichkeit ausdrücken: vielleicht, könnte sein',ex:`
+<p>Mit <b>might, may</b> und <b>could</b> drückt man aus, dass etwas <b>möglich</b>, aber nicht sicher ist (vielleicht, könnte).</p>
+<p><i>It <b>might</b> rain later. She <b>may</b> be at home. That <b>could</b> be the answer.</i></p>
+<p>Danach steht immer die <b>Grundform ohne to</b>: <i>He might <b>come</b></i> (nicht: might to come, might comes).</p>
+<p>Verneinung: <b>might not / may not</b> = vielleicht nicht: <i>I <b>might not</b> have time.</i></p>
+<p>Achtung: <b>couldn't</b> bedeutet „unmöglich“, nicht „vielleicht nicht“: <i>That <b>couldn't</b> be true!</i></p>
+<p>Sicherer sind <b>will</b> (sicher) und <b>must</b> (logische Schlussfolgerung): <i>He's not answering. He <b>must</b> be asleep.</i></p>`,q:`
+Take an umbrella. It ___ rain later. | might | must | will to # vielleicht → might
+I'm not sure where Tom is. He ___ be in the library. | may | must to | is # vielleicht → may
+She might ___ to the party. | come | to come | comes # Grundform ohne to
+I ___ have time tomorrow, I'm very busy. | might not | mightn't to | don't might # vielleicht nicht
+That ___ be the right answer. Let's check. | could | must to | can to # Möglichkeit
+He has a tattoo? That ___ be true, his mum would never allow it! | couldn't | might not to | mayn't # couldn't = unmöglich
+They ___ be at home. The lights are on. | might | might to | mights # Grundform, kein -s
+"Where's my phone?" – "It ___ be in your bag." | could | coulds | could to # Möglichkeit
+We may ___ late, so don't wait for us. | be | to be | being # may + Grundform
+She ___ like the gift, I'm not sure. | may not | may not to | doesn't may # Verneinung: may not
+o:It might snow in the mountains tonight.
+o:She may not come to school tomorrow.
+`},
+cond3:{t:'Conditional sentences type 3',de:'Bedingungssätze Typ 3 (Vergangenheit, nicht mehr änderbar)',ex:`
+<p>Typ 3 beschreibt etwas in der <b>Vergangenheit</b>, das nicht passiert ist, und was dann <b>gewesen wäre</b>. Man kann es nicht mehr ändern.</p>
+<p><b>If + past perfect</b>, <b>would have + past participle</b>:</p>
+<p><i><b>If</b> I <b>had studied</b>, I <b>would have passed</b> the test.</i> (Wenn ich gelernt hätte, hätte ich den Test bestanden. Ich habe aber nicht gelernt.)</p>
+<p>Kurzformen: <i>I'd (= I had) known, I'd (= I would) have come.</i></p>
+<p>Überblick: Typ 1 <i>If it rains, we will stay.</i> (möglich) – Typ 2 <i>If it rained, we would stay.</i> (unwahrscheinlich) – Typ 3 <i>If it had rained, we would have stayed.</i> (Vergangenheit)</p>`,q:`
+If I ___ the alarm, I wouldn't have been late. | had heard | heard | would have heard # if + past perfect
+If you had asked me, I ___ you. | would have helped | would help | had helped # would have + 3. Form
+She would have won if she ___ faster. | had run | ran | would have run # if + past perfect
+If we had left earlier, we ___ the bus. | wouldn't have missed | didn't miss | hadn't missed # would have + 3. Form
+If he ___ his homework, the teacher wouldn't have been angry. | had done | did | has done # if + past perfect
+I ___ to the party if you had invited me. | would have come | would come | had come # Typ 3
+If it hadn't rained, we ___ a picnic. | would have had | would had | had had # would have + had
+If they ___ the map, they wouldn't have got lost. | had taken | took | would have taken # if + past perfect
+What would you have done if you ___ the lottery? | had won | won | would have won # if + past perfect
+If I had known about the test, I ___ more. | would have studied | would study | had studied # Typ 3
+o:If I had known the answer I would have told you.
+o:We would have gone swimming if it had been warmer.
+`},
+reflexive:{t:'Reflexive pronouns',de:'Reflexivpronomen: myself, yourself, …',ex:`
+<p>Reflexivpronomen verwendet man, wenn <b>Subjekt und Objekt dieselbe Person</b> sind: <i>I hurt <b>myself</b>.</i></p>
+<table><tr><th>Person</th><th>Reflexivpronomen</th></tr>
+<tr><td>I</td><td>myself</td></tr><tr><td>you (Einzahl)</td><td>yourself</td></tr><tr><td>he / she / it</td><td>himself / herself / itself</td></tr>
+<tr><td>we</td><td>ourselves</td></tr><tr><td>you (Mehrzahl)</td><td>yourselves</td></tr><tr><td>they</td><td>themselves</td></tr></table>
+<p>Auch zur Betonung, „selbst“: <i>I made the cake <b>myself</b>.</i> – <b>by myself</b> = allein.</p>
+<p>Achtung: Einige deutsche reflexive Verben sind im Englischen <b>nicht</b> reflexiv: <i>sich freuen (to look forward), sich erinnern (to remember), sich treffen (to meet), sich entspannen (to relax), sich fühlen (to feel)</i>.</p>
+<p><b>each other</b> = einander: <i>They looked at <b>each other</b>.</i></p>`,q:`
+I cut ___ with a knife. | myself | me | mineself # I → myself
+She taught ___ to play the guitar. | herself | himself | sheself # she → herself
+Did you enjoy ___ at the party, Tom? | yourself | yourselves | you # you (eine Person) → yourself
+We built the treehouse ___. | ourselves | ourself | us # we → ourselves
+The children looked at ___ in the mirror. | themselves | theirselves | themself # they → themselves
+He hurt ___ when he fell off his bike. | himself | hisself | him # he → himself
+The cat washed ___. | itself | itsself | himself # it → itself
+Kids, help ___ to some cake! | yourselves | yourself | you # you (mehrere) → yourselves
+I'm looking forward to the holidays. I need to ___. | relax | relax myself | relaxing me # relax ist nicht reflexiv
+Anna and Ben love ___. They're going to get married. | each other | themselves | theirselves # einander → each other
+o:She made the costume all by herself.
+o:We really enjoyed ourselves at the concert.
+`},
+phrasal:{t:'Phrasal verbs',de:'Verben mit Partikel: give up, find out, …',ex:`
+<p>Phrasal verbs bestehen aus einem <b>Verb + Partikel</b> (up, out, off, on, down, away, …). Die Bedeutung ist oft eine ganz neue.</p>
+<p><i><b>give up</b> = aufgeben, <b>find out</b> = herausfinden, <b>look after</b> = sich kümmern um, <b>look forward to</b> = sich freuen auf, <b>set up</b> = aufbauen, gründen, <b>go off</b> = losgehen, explodieren, <b>take off</b> = abheben, <b>turn on / off</b> = ein- / ausschalten, <b>put on</b> = anziehen, <b>run out of</b> = ausgehen (Vorrat), <b>get on with</b> = sich verstehen mit, <b>come up with</b> = sich ausdenken</i></p>
+<p>Bei vielen trennbaren Phrasal verbs muss ein <b>Pronomen in die Mitte</b>: <i>Turn <b>it</b> off!</i> (nicht: Turn off it).</p>`,q:`
+Don't ___! You can do it! | give up | give in up | give off # aufgeben
+Can you ___ what time the film starts? | find out | find up | find off # herausfinden
+The rocket will ___ at 9 am. | take off | take on | take up # abheben
+I'm ___ the summer holidays. | looking forward to | looking after | looking up # sich freuen auf
+We've ___ milk. Can you buy some? | run out of | run off | run away # ausgehen (Vorrat)
+It's cold outside. ___ your jacket. | Put on | Put off | Put up # anziehen
+The TV is too loud. Please turn ___. | it down | down it | it up # Pronomen in die Mitte
+Who will ___ your dog when you're on holiday? | look after | look for | look forward # sich kümmern um
+They want to ___ a colony on Mars. | set up | set off | set out of # gründen, aufbauen
+She ___ a great idea for the project. | came up with | came out | came off # sich ausdenken
+o:Please turn off the lights when you leave.
+o:I get on well with my brother.
+`},
+affixes:{t:'Prefixes and suffixes',de:'Vorsilben und Nachsilben: un-, dis-, -ful, -less, …',ex:`
+<p>Mit <b>Vorsilben (prefixes)</b> bildet man oft das <b>Gegenteil</b>:</p>
+<p><i><b>un</b>happy, <b>un</b>fair, <b>im</b>possible, <b>im</b>polite, <b>in</b>correct, <b>ir</b>regular, <b>il</b>legal, <b>dis</b>agree, <b>dis</b>like, <b>mis</b>understand</i>. Mit <b>re-</b> = wieder: <i><b>re</b>write</i>.</p>
+<p>Mit <b>Nachsilben (suffixes)</b> bildet man neue Wortarten:</p>
+<p><i>-ful</i> (voll von): <i>help<b>ful</b>, success<b>ful</b></i> – <i>-less</i> (ohne): <i>hope<b>less</b>, meaning<b>less</b></i> – <i>-ness</i> (Nomen): <i>dark<b>ness</b>, kind<b>ness</b></i> – <i>-ment</i>: <i>develop<b>ment</b></i> – <i>-er / -or</i> (Person): <i>teach<b>er</b>, act<b>or</b></i> – <i>-able</i>: <i>comfort<b>able</b></i> – <i>-ly</i> (Adverb): <i>quick<b>ly</b></i>.</p>`,q:`
+That's not fair! It's ___! | unfair | disfair | infair # un- + fair
+It's ___ to finish this in five minutes. | impossible | unpossible | dispossible # im- vor p
+I'm sorry, I ___ what you said. | misunderstood | dismisunderstood | ununderstood # mis- = falsch
+"go – went – gone" is an ___ verb. | irregular | unregular | inregular # ir- vor r
+Parking here is ___. You'll get a fine. | illegal | unlegal | dislegal # il- vor l
+I ___ with you. I think it's a bad idea. | disagree | unagree | misagree # dis- + agree
+Thank you, that was very ___. | helpful | helpless | helpness # -ful = voll von
+Without a map we were completely ___. | helpless | helpful | unhelp # -less = ohne
+His ___ to animals was admired by everyone. | kindness | kindful | kindless # -ness → Nomen
+Your answer is ___. Try again. | incorrect | uncorrect | discorrect # in- + correct
+o:The test was not difficult but it was unfair.
+o:She was very successful with her new book.
+`},
 present:{t:'Present simple & progressive',de:'Gegenwart: einfach und Verlaufsform (Wiederholung)',ex:`
 <p><b>Present simple</b> für Gewohnheiten, Fakten und Regelmäßiges: <i>I <b>play</b> football every Friday. She <b>lives</b> in Dublin.</i></p>
 <p>Signalwörter: <i>always, usually, often, sometimes, never, every day, on Mondays</i>. Bei he/she/it das <b>-s</b> nicht vergessen!</p>
