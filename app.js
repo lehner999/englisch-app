@@ -1,6 +1,6 @@
 /* English Quest 4 – Lern-App Englisch 4. Klasse AHS */
 'use strict';
-const VERSION='1.2';
+const VERSION='1.2.1';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -244,8 +244,8 @@ function finishRun(){const pct=R.n?R.ok/R.n:0;const st=pct>=.9?3:pct>=.75?2:pct>
   const again=R.again;$('#rfoot').innerHTML=`<div style="display:flex;gap:10px"><button class="btn wide" id="again" type="button">Nochmal</button><button class="btn go wide" id="done" type="button">Weiter</button></div>`;
   R.finished=true}
 $('#run').addEventListener('click',e=>{const t=e.target;
-  const sp=t.closest('.speak');if(sp){speak(sp.dataset.say,sp.dataset.slow?Math.max(.5,(S.rate||.9)-.3):null);return}
   const mic=t.closest('.mic');if(mic){listenMic(mic.dataset.w,$('#micRes'));return}
+  const sp=t.closest('.speak');if(sp){speak(sp.dataset.say,sp.dataset.slow?Math.max(.5,(S.rate||.9)-.3):null);return}
   if(t.closest('#runX')){closeRun();return}
   if(!R&&!G)return;
   if(G){gameClick(e);return}
@@ -269,12 +269,13 @@ const micBtn=w=>SR?`<button type="button" class="speak mic" data-w="${esc(w)}" a
 let recog;
 function listenMic(word,out){if(!SR){toast('Spracherkennung ist auf diesem Gerät nicht verfügbar.');return}stopSpeak();
   try{recog&&recog.abort()}catch(e){}recog=new SR();recog.lang=S.accent==='US'?'en-US':'en-GB';recog.maxAlternatives=5;recog.interimResults=false;
-  if(out)out.textContent='🎙️ Ich höre zu … sprich jetzt!';
-  recog.onresult=ev=>{const al=[...ev.results[0]].map(a=>a.transcript);const want=alts(word);const hit=al.some(a=>{const n=norm(a);return want.some(w=>n===w||n.includes(w)||lev(n,w)<=1)});
+  if(out)out.textContent='🎙️ Ich höre zu … sprich jetzt!';let got=false;
+  recog.onend=()=>{if(!got&&out&&/höre zu/.test(out.textContent))out.textContent='Ich habe nichts gehört. Tippe nochmal auf 🎤 und sprich gleich danach.'};
+  recog.onresult=ev=>{got=true;const al=[...ev.results[0]].map(a=>a.transcript);const want=alts(word);const hit=al.some(a=>{const n=norm(a);return want.some(w=>n===w||n.includes(w)||lev(n,w)<=1)});
     if(out)out.innerHTML=hit?'✅ <b>Super ausgesprochen!</b>':'🤔 Ich habe „'+esc(al[0]||'')+'“ verstanden. Hör nochmal zu und versuch es noch einmal.';
     if(hit){beep('ok');if(R&&!R.station){}addXp(2);save()}};
-  recog.onerror=ev=>{if(out)out.textContent=ev.error==='not-allowed'?'Bitte erlaube den Zugriff auf das Mikrofon.':'Ich habe nichts gehört. Tippe nochmal auf 🎤.'};
-  try{recog.start()}catch(e){}}
+  recog.onerror=ev=>{got=true;const m={'not-allowed':'Bitte erlaube der App den Zugriff auf das Mikrofon (Handy-Einstellungen).','service-not-allowed':'Die Spracherkennung ist hier gesperrt. Am iPhone: Einstellungen › Allgemein › Tastatur › „Diktierfunktion“ einschalten.','audio-capture':'Kein Mikrofon gefunden.','network':'Die Spracherkennung braucht Internet. Bitte prüfe die Verbindung.','no-speech':'Ich habe nichts gehört. Tippe nochmal auf 🎤 und sprich gleich danach.','aborted':''};if(out&&ev.error in m){if(m[ev.error])out.textContent=m[ev.error]}else if(out)out.textContent='Das hat nicht geklappt ('+ev.error+'). Tippe nochmal auf 🎤.'};
+  try{recog.start()}catch(e){if(out)out.textContent='Das Mikrofon konnte nicht starten. Tippe nochmal auf 🎤.'}}
 
 /* ================= Mini-Spiele ================= */
 let G=null;
@@ -484,8 +485,8 @@ function startExam(){const us=[...examSel].sort((a,b)=>a-b);if(!us.length){toast
   sh(uniq(Us.flatMap(u=>u.g)).flatMap(t=>GI[t])).slice(0,6).forEach(i=>st.push(qGram(i)));
   sh(us.flatMap(unitVerbs)).slice(0,4).forEach(v=>st.push(qVerbType(v)));
   startRun({title:'Schularbeit-Check',steps:sh(st),exam:true,units:us,noRetry:true,restart:startExam})}
-$('#v-train').addEventListener('click',e=>{const t=e.target;const sp=t.closest('.speak');if(sp){speak(sp.dataset.say,sp.dataset.slow?Math.max(.5,(S.rate||.9)-.3):null);return}
-  const mic=t.closest('.mic');if(mic){listenMic(mic.dataset.w,$('#micRes2'));return}
+$('#v-train').addEventListener('click',e=>{const t=e.target;const mic=t.closest('.mic');if(mic){listenMic(mic.dataset.w,$('#micRes2'));return}
+  const sp=t.closest('.speak');if(sp){speak(sp.dataset.say,sp.dataset.slow?Math.max(.5,(S.rate||.9)-.3):null);return}
   const g=t.closest('[data-go]');if(g){showTrain(g.dataset.go);return}
   const eu=t.closest('[data-eu]');if(eu){const id=+eu.dataset.eu;examSel.has(id)?examSel.delete(id):examSel.add(id);eu.classList.toggle('on');return}
   const a=t.closest('[data-act]');if(!a)return;const act=a.dataset.act,u=+a.dataset.u,tp=a.dataset.t;
