@@ -1,6 +1,6 @@
 /* English Quest 4 – Lern-App Englisch 4. Klasse AHS */
 'use strict';
-const VERSION='1.2.1';
+const VERSION='1.2.2';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -269,12 +269,16 @@ const micBtn=w=>SR?`<button type="button" class="speak mic" data-w="${esc(w)}" a
 let recog;
 function listenMic(word,out){if(!SR){toast('Spracherkennung ist auf diesem Gerät nicht verfügbar.');return}stopSpeak();
   try{recog&&recog.abort()}catch(e){}recog=new SR();recog.lang=S.accent==='US'?'en-US':'en-GB';recog.maxAlternatives=5;recog.interimResults=false;
-  if(out)out.textContent='🎙️ Ich höre zu … sprich jetzt!';let got=false;
-  recog.onend=()=>{if(!got&&out&&/höre zu/.test(out.textContent))out.textContent='Ich habe nichts gehört. Tippe nochmal auf 🎤 und sprich gleich danach.'};
+  if(out)out.textContent='🎙️ Ich höre zu … sprich jetzt!';let got=false;const me=recog;
+  // iPhone: Spracherkennung bleibt manchmal hängen -> nach 7 s beenden, nach 10 s sicher abbrechen
+  clearTimeout(listenMic.t1);clearTimeout(listenMic.t2);
+  listenMic.t1=setTimeout(()=>{if(recog===me&&!got)try{me.stop()}catch(e){}},7000);
+  listenMic.t2=setTimeout(()=>{if(recog===me&&!got){try{me.abort()}catch(e){}if(out&&/höre zu/.test(out.textContent))out.textContent='Ich habe nichts gehört. Tippe nochmal auf 🎤 und sprich gleich danach.'}},10000);
+  recog.onend=()=>{clearTimeout(listenMic.t1);clearTimeout(listenMic.t2);if(!got&&out&&/höre zu/.test(out.textContent))out.textContent='Ich habe nichts gehört. Tippe nochmal auf 🎤 und sprich gleich danach.'};
   recog.onresult=ev=>{got=true;const al=[...ev.results[0]].map(a=>a.transcript);const want=alts(word);const hit=al.some(a=>{const n=norm(a);return want.some(w=>n===w||n.includes(w)||lev(n,w)<=1)});
     if(out)out.innerHTML=hit?'✅ <b>Super ausgesprochen!</b>':'🤔 Ich habe „'+esc(al[0]||'')+'“ verstanden. Hör nochmal zu und versuch es noch einmal.';
     if(hit){beep('ok');if(R&&!R.station){}addXp(2);save()}};
-  recog.onerror=ev=>{got=true;const m={'not-allowed':'Bitte erlaube der App den Zugriff auf das Mikrofon (Handy-Einstellungen).','service-not-allowed':'Die Spracherkennung ist hier gesperrt. Am iPhone: Einstellungen › Allgemein › Tastatur › „Diktierfunktion“ einschalten.','audio-capture':'Kein Mikrofon gefunden.','network':'Die Spracherkennung braucht Internet. Bitte prüfe die Verbindung.','no-speech':'Ich habe nichts gehört. Tippe nochmal auf 🎤 und sprich gleich danach.','aborted':''};if(out&&ev.error in m){if(m[ev.error])out.textContent=m[ev.error]}else if(out)out.textContent='Das hat nicht geklappt ('+ev.error+'). Tippe nochmal auf 🎤.'};
+  recog.onerror=ev=>{got=true;const m={'not-allowed':'Bitte erlaube der App den Zugriff auf das Mikrofon (Handy-Einstellungen).','service-not-allowed':'Die Spracherkennung ist hier gesperrt. Am iPhone: Einstellungen › Allgemein › Tastatur › „Diktierfunktion“ und unter Einstellungen › Siri die Siri-Funktion einschalten.','audio-capture':'Kein Mikrofon gefunden.','network':'Die Spracherkennung braucht Internet. Bitte prüfe die Verbindung.','no-speech':'Ich habe nichts gehört. Tippe nochmal auf 🎤 und sprich gleich danach.','aborted':''};if(out&&ev.error in m){if(m[ev.error])out.textContent=m[ev.error]}else if(out)out.textContent='Das hat nicht geklappt ('+ev.error+'). Tippe nochmal auf 🎤.'};
   try{recog.start()}catch(e){if(out)out.textContent='Das Mikrofon konnte nicht starten. Tippe nochmal auf 🎤.'}}
 
 /* ================= Mini-Spiele ================= */
